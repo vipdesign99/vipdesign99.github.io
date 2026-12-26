@@ -799,18 +799,33 @@
     </div>
 
 
-    <!-- Visitor counter: counts each browser once per day, no cookies -->
+    <!-- Visitor and contact counter: each browser once per day, no cookies -->
     <script>
     (function(){try{
         if (navigator.webdriver) return;
         var ns = 'vipdesign99-74d2bca0';
         var today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
-        var key = 'vipdesign99-counted-date';
-        if (localStorage.getItem(key) === today) return;
-        localStorage.setItem(key, today);
-        ['visitors-total', 'visitors-' + today].forEach(function(k) {
-            fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/' + k, {mode: 'cors', cache: 'no-store', keepalive: true}).catch(function(){});
-        });
+        function countOnce(name) {
+            var key = 'vipdesign99-counted-' + name;
+            try {
+                if (localStorage.getItem(key) === today) return;
+                if (name === 'visitors' && localStorage.getItem('vipdesign99-counted-date') === today) return;
+                localStorage.setItem(key, today);
+            } catch(e) {}
+            [name + '-total', name + '-' + today].forEach(function(k) {
+                fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/' + k, {mode: 'cors', cache: 'no-store', keepalive: true}).catch(function(){});
+            });
+        }
+        countOnce('visitors');
+        document.addEventListener('click', function(ev) {
+            var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+            if (!a) return;
+            var href = a.getAttribute('href') || '';
+            if (href.indexOf('tel:') === 0) countOnce('call');
+            else if (href.indexOf('viber:') === 0) countOnce('viber');
+            else if (href.indexOf('https://wa.me/') === 0) countOnce('whatsapp');
+        }, true);
+        document.addEventListener('submit', function() { countOnce('form'); }, true);
     }catch(e){}})();
     </script>
 
