@@ -757,7 +757,7 @@
                 </div>
 
                 <div class="contact-form">
-                    <form action="mailto:vipdesign99@abv.bg" method="post" enctype="text/plain">
+                    <form id="inquiry-form" action="https://wa.me/359897577904" method="get">
                         <div class="form-group">
                             <label for="name">Вашето име *</label>
                             <input type="text" id="name" name="Име" required placeholder="Име и фамилия">
@@ -779,7 +779,7 @@
                             <label for="message">Какъв ремонт планирате?</label>
                             <textarea id="message" name="Описание" rows="3" placeholder="Кратко описание и квадратура..."></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Изпрати запитване</button>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Изпрати през WhatsApp</button>
                     </form>
                 </div>
             </div>
@@ -827,6 +827,27 @@
         }, true);
         document.addEventListener('submit', function() { countOnce('form'); }, true);
     }catch(e){}})();
+    </script>
+
+    <!-- Inquiry form: opens WhatsApp with the filled-in details -->
+    <script>
+    (function(){
+        var form = document.getElementById('inquiry-form');
+        if (!form) return;
+        form.addEventListener('submit', function(ev) {
+            ev.preventDefault();
+            var name = document.getElementById('name').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+            var city = document.getElementById('city').value;
+            var message = document.getElementById('message').value.trim();
+            var text = 'Здравейте! Запитване от сайта на ВИП ДИЗАЙН 99.\n'
+                + 'Име: ' + name + '\n'
+                + 'Телефон: ' + phone + '\n'
+                + 'Град: ' + city
+                + (message ? '\nОписание: ' + message : '');
+            window.location.href = 'https://wa.me/359897577904?text=' + encodeURIComponent(text);
+        });
+    })();
     </script>
 
 </body>
